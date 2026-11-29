@@ -601,7 +601,46 @@ Consider the following linear program which has a variable $x_e$ for every edge 
 
 \bigbreak
 
-TODO
+Let $M$ denote the maximum weight matching of $G$ and $OPT_{LP}$ denote the optimal value of this LP. We will prove that $OPT_{LP} \geq M$. 
+We assume that we know what $M$ is, and we will use it to create our $OPT_{LP}$. 
+Based on matching $M$, we set each LP variable as follows:
+
+$$x_e = \begin{cases} 1 & e \in M \\ 0 & e \notin M \end{cases}$$
+
+We will prove that for this assignment, all LP constraints are satisfied and its objective value is equal to $M$'s weight.
+
+First, we can see that for all $e$ in $E$, $x_e \geq 0$, as $x_e$ is either $1$ or $0$, which means it cannot be set to a value less then $0$. 
+
+Now, we first verify the former given constraint for all vertices $u$ in $V$:
+
+$$\sum_{v : \{u,v\} \in E} x_{\{u,v\}} \leq 1$$
+
+We consider an arbitrary vertex $u$. There are 2 possibilities for $u$:
+
+\begin{enumerate}[label=(\arabic*), noitemsep]
+    \item $u$ is matched -- Since $M$ is a matching, exactly $1$ edge $e$ from $u$ belongs to $M$. Let us call that edge $e'$. 
+    For all $e$ such that $e$ is from $u$ and $e \neq e'$, $x_e = 0$. Therefore, the sum of all edges from $u$ is $1$, and $1 \leq 1$ holds true.
+    \item $u$ is unmatched -- No edge from $u$ is in $M$. For all $e$ such that $e$ is from $u$, $x_e = 0$. 
+    Therefore, the sum of all $e$ from $u$ is $0$, and $0 \leq 1$ holds true.
+\end{enumerate}
+
+As we can see, the LP constraints in this construction hold for all cases, so this is a valid LP.
+
+Now, we prove that the objective value of the LP is equal to $M$'s weight. The LP objective function is $\sum_{e \in E} w(e) x_e$. 
+For any $e$ in $E$, there are 2 cases for the value of $w(e) x_e$:
+
+\begin{enumerate}[label=(\arabic*), noitemsep]
+    \item $e \in M$ -- Thus, $x_e = 1$, so $w(e) x_e = w(e)$
+    \item $e \notin M$ -- Thus $x_e = 0$, so $w(e) x_e = 0$
+\end{enumerate}
+
+Based on this, we can see that:
+
+$$\sum_{e \in E} w(e) x_e = \sum_{e \in M} w(e)$$
+
+Therefore, the LP's objective value is equal to the weight of $M$, by the definition of the weight of a matching. 
+This shows a feasible LP solution where the objective value is equal to the weight of the maximum-weight matching $M$. 
+The LP's optimal value must have an objective value at least as large as any feasible solution. Therefore, we can conclude that $OPT_{LP} \geq M$.
 
 \bigbreak
 
@@ -611,7 +650,43 @@ the maximum-weight matching (and prove this).
 
 \bigbreak
 
-TODO
+\textbf{Graph:}
+
+We define $G = (V,E)$ as follows:
+
+\begin{tikzpicture}[node distance=2cm, every node/.style={circle, draw, minimum size=8mm}]
+    \node (1) at (0, 0) {1};
+    \node (2) at (0, -2) {2};
+    \node (3) at (2, 0) {3};
+
+    \draw (1) -- node[midway, left, draw=none, circle=none] {$3$} (2);
+    \draw (2) -- node[midway, right, draw=none, circle=none] {$5$} (3);
+    \draw (1) -- node[midway, above, draw=none, circle=none] {$4$} (3);
+
+\end{tikzpicture}
+
+\bigbreak
+
+\textbf{Proof:}
+
+We define the maximum weight matching for $G$ as $M$. Since all of the nodes are adjacent to each other, we can only safely select $1$ edge for $M$
+Since edge $(2, 3)$ is the largest-weight edge with weight $5$, we add edge $(2, 3)$ to $M$. Thus, the weight of $M$ is $5$. 
+
+We will find a feasible LP solution for this graph where the objective value is greater than $5$ to show that the optimal LP solution is at least 
+greater than the weight of $M$. 
+
+For each edge $e$ in $E$, we set $x_e = 0.5$. This clearly obeys the latter constraint, as $x_e = 0.5 \geq 0$ for all $e$. 
+We can see that in $G$, each vertex has $2$ edges incident to it. Therefore, $\sum_{v : \{u,v\} \in E} x_{\{u,v\}} = 0.5 + 0.5 = 1$ for all $u$ in $V$. 
+Since $1 \leq 1$ holds true, this constraint is also satisfied by the set $x_e$ value. 
+
+We can calculate the objective value of this LP as:
+
+$$\sum_{e \in E} w(e) x_e = (3 * 0.5) + (4 * 0.5) + (5 * 0.5) = 1.5 + 2 + 2.5 = 6$$
+
+Thus, the objective value is $6$. Since the weight of $M$ is $5$, and $6 > 5$, we have found a feasible LP solution for which 
+the objective value is greater than the weight of the maximum matching $M$. The LP's optimal value must have an objective value at least as large as 
+any feasible solution. Therefore, for this graph $G$, $OPT_{LP} > M$.
+
 
 \end{enumerate}
 
