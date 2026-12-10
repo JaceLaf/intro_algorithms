@@ -148,7 +148,25 @@ this way, for each of the three projects, students will have seen at least one o
 
 \bigbreak
 
-TODO
+To prove that \textsc{Lecture Planning} is verifiable in polynomial time, we must first establish ehat informaiton is needed to verify a certificate. 
+To verify the certificate, we need to know which speaker was chosen for each week, which we can then use to ensure that this is a viable option. 
+We term the schedule of weeks as $S$ and term each speaker $s$ for each of the $i \in \ell$ weeks $s_i$. 
+Once we have this information, we perform $3$ checks, corresponding with the rules for a valid solution. 
+First, we check to make sure that the certificate contains exactly $\ell$ speakers, meaning there's one speaker per week. 
+Then, for each week $i$ in $\ell$, we ensure that speaker $s_i$ is in $L_i$. Finally, we ensure each project $j$ has at least $1$ relevant speaker. 
+Once these three are verified, we know that the given solution is valid, since the main properties have been proven.
+
+Now, we prove that this means of verification runs in polynomial time. 
+We let $N$ denote the input size, so we know that $N = \Omega(n) = \Omega(\ell) = \Omega(p)$. 
+The first check runs in $O(\ell) = O(N)$ time, since we simply iterate over the speakers, and if there are fewer than $\ell$ speakers 
+or if we reach the $\ell + 1$th speaker, we sutomatically return \textbf{NO}. Therefore, we can say that this step runs in $O(N)$ time. 
+Next, we iterate through the schedule a second time, and for each week $i$, we search $L_i$ to see if speaker $s_i \in L_i$. 
+Therefore, this step runs in $\ell \cdot O(n) = O(\ell n) = O(N \cdot N) = O(N^2)$ time. 
+Finally, for each project $j$, we iterate over $P_j$ and ensure that at least one $(s \in P_j) \in S$. 
+The maximum value of $|P_j| = n$, and for each element $s$ in $P_j$, we check if $s \in S$. Since $|S| = \ell$, 
+the total runtime of this step is $O(\ell p n) = O(N \cdot N \cdot N) = O(N^3)$. 
+Summing, the complete runtime of this verification is $O(N) + O(N^2) + O(N^3) = O(N^3)$, meaning verification is in polynomial time. 
+Thus, \textsc{Lecture Planning} is in NP.
 
 \bigbreak
 

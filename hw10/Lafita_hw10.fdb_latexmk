@@ -1,8 +1,8 @@
 # Fdb version 4
-["pdflatex"] 1796746095.56936 "/home/jason-lafita/intro_algorithms/hw10/Lafita_hw10.tex" "Lafita_hw10.pdf" "Lafita_hw10" 1796746096.36002 0
+["pdflatex"] 1796923512.11941 "/home/jason-lafita/intro_algorithms/hw10/Lafita_hw10.tex" "Lafita_hw10.pdf" "Lafita_hw10" 1796923512.93803 0
   "/etc/texmf/web2c/texmf.cnf" 1781025547.25108 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/jason-lafita/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk" 1790275413.63353 12644 2cbd1fa7a3472ad9a9949f990f4313cc ""
-  "/home/jason-lafita/intro_algorithms/hw10/Lafita_hw10.tex" 1796746094.02812 7582 d8cce535b6ead3f9c5d9843490598303 ""
+  "/home/jason-lafita/intro_algorithms/hw10/Lafita_hw10.tex" 1796923511.84983 9606 205ec7cf02c70943b1447253267d6f8d ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1095.tfm" 1136768653 1536 02c06700a42be0f5a28664c7273f82e7 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -196,9 +196,9 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1789503060.89473 165012 f177baa1c39a3ebd62c3096a43521a0d ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1789503090 6831105 2a71ac4d6e9f71fa7d13dd0979fbab26 ""
-  "Lafita_hw10.aux" 1796746096.26335 509 8bb6b70b8cb10d95a33f8a57cb7177ef "pdflatex"
-  "Lafita_hw10.out" 1796746096.26335 421 cfcd2913a8dfa0ed79406c6d4657fa24 "pdflatex"
-  "Lafita_hw10.tex" 1796746094.02812 7582 d8cce535b6ead3f9c5d9843490598303 ""
+  "Lafita_hw10.aux" 1796923512.83379 509 ed3c34c8cf8885e9f9e025a89ced1a27 "pdflatex"
+  "Lafita_hw10.out" 1796923512.83379 421 cfcd2913a8dfa0ed79406c6d4657fa24 "pdflatex"
+  "Lafita_hw10.tex" 1796923511.84983 9606 205ec7cf02c70943b1447253267d6f8d ""
   (generated)
   "Lafita_hw10.aux"
   "Lafita_hw10.log"
