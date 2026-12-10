@@ -148,7 +148,7 @@ this way, for each of the three projects, students will have seen at least one o
 
 \bigbreak
 
-To prove that \textsc{Lecture Planning} is verifiable in polynomial time, we must first establish ehat informaiton is needed to verify a certificate. 
+To prove that \textsc{Lecture Planning} is verifiable in polynomial time, we must first establish what information is needed to verify a certificate. 
 To verify the certificate, we need to know which speaker was chosen for each week, which we can then use to ensure that this is a viable option. 
 We term the schedule of weeks as $S$ and term each speaker $s$ for each of the $i \in \ell$ weeks $s_i$. 
 Once we have this information, we perform $3$ checks, corresponding with the rules for a valid solution. 
@@ -235,7 +235,24 @@ $(G, k)$ is a YES instance if there is a cycle cover of $G$ of size at most $k$,
 
 \bigbreak
 
-TODO
+To verify if $(G, k)$ is a \textbf{YES} instance, the certificate needed is the subset $S \subseteq V$. We then perform $2$ checks on $S$. 
+We first ensure that $|S| \leq k$. Next, we run an algorithm for cycle detection within $G$. For each cycle $C_i$, we return $C_i \subseteq V$, 
+where $C_i$ contains the vertices in the cycle. We then iterate through $S$ and ensure that at least one element $(v \in S) \in C_i$. 
+If this holds true for all $C_i$, we know that $G$ has a cycle cover of at most $k$, and can verify the instance.
+
+Turning to runtime, we deem $N$ to be the total size of the input such that $N = \Omega(V) = \Omega(E)$. 
+The first verification that $S \leq k$ will take at most $O(|S|) = O(V) = O(N)$ time, if size neeed be computed. 
+Next, to detect and enumerate cycles, we run DFS from each vertex $v$. We maintain a set of sets $C$ containing each cycle. For each run of DFS, 
+we maintain arrays for vertices visited, the parents of each vertices, and the current path. Then, when running DFS, when examining each vertex $u$, 
+we examine each neighbor $v$. If $v$ is unvisited, we explore it. If $v$ is visited, and parent[$u$] $\neq v$, then we have found a cycle, 
+so we add subset of the current path that starts from $v$ to $C$. We then backtrack and continue. 
+We know that DFS takes $O(V + E)$ time, and we are running DFS $V$ times. 
+Thus, the total runtime of the cycle detection step is $V \cdot O(V + E) = O(V^2 + EV) = O(N^2 + N \cdot N) = O(N^2)$. 
+Now, we must turn to the verification that for each cycle $C_i \in C$, at least one vertex in $C_i$ is in $S$. 
+To do this, we can iterate over each $C_i$, and for each element $v$, we check if $v \in S$. 
+The maximumn size of each $C_i$ is $V$, and the maximum size of $S$ is $V$. Therefore, there are at most $V$ iterations of a $O(V)$ algorithm, 
+giving total runtime $O(V^2) = O(N^2)$. Summing the steps, we get $O(N) + O(N^2) + O(N^2) = O(N^2)$, 
+meaning \textsc{Cycle Cover} has polynomial verification. Thus, this problem is in NP.
 
 \bigbreak
 
