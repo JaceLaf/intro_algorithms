@@ -179,9 +179,9 @@ We assume that we are given $k$ variables $x_1, x_2, \dots, x_k$. Each of these 
 For each week $i$, we create $2$ speakers with availability for that week -- $\{T_i, F_i\}$, representing the possible values of $x_i$. 
 Thus, for week $i$, we must choose from speakers $\{T_i, F_i\}$ to satisfy the problem. This means there are $2k$ speakers and $k$ weeks. 
 We then represent each clause $C$ in the \textsc{3-SAT} instance as each project $j$. We translate each $C$ as follows: for each $x_i \in C$, 
-we add $T_i$ to $j$, and for each $\not x_i \in C$, we add $F_i$ to $j$. Now, we can check that at least $1$ \textbf{True} literal appears in each clause. 
+we add $T_i$ to $j$, and for each $\lnot x_i \in C$, we add $F_i$ to $j$. Now, we can check that at least $1$ \textbf{True} literal appears in each clause. 
 
-Now, we prove that this reduction works by proving that \textsc{3-SAT} if and only if \textsc{Lecture Planning} has a valid schedule.
+Now, we prove that this reduction works by proving that \textsc{3-SAT} is satisfiable if and only if \textsc{Lecture Planning} has a valid schedule.
 
 We begin by proving that if \textsc{3-SAT} is satisfiable, \textsc{Lecture Planning} has a valid schedule. 
 We assume there exists a satisfying assignment for the original \textsc{3-SAT} formula. 
@@ -198,7 +198,7 @@ every project has at least one selected relevant speaker. By the construction of
 Therefore, for the corresponding schedule, we know that each project $j$ will contain at least $1$ relevant speaker that makes $C$ \textbf{True}.
 
 We have now proven that this reduction works. 
-Since we know \textsc{3-SAT} to be NP-hard. Therefore, every problem in NP can be reduced to \textsc{3-SAT} in polynomial time. 
+We know \textsc{3-SAT} to be NP-hard. Therefore, every problem in NP can be reduced to \textsc{3-SAT} in polynomial time. 
 We provide a reduction of \textsc{3-SAT} to \textsc{Lecture Planning}, meaning \textsc{Lecture Planning} is at least as hard as every problem in NP. 
 Thus, \textsc{Lecture Planning} is NP-hard.
 
@@ -244,7 +244,37 @@ Thus, verification is in polynomial time and \textsc{Integer Linear Programming}
 
 \bigbreak
 
-TODO
+We will construct a \textsc{Integer Linear Programming} instance that represents a \textsc{Clique} instance. 
+To verify a \textsc{Clique} solution, we would need to know which vertices $C$ belong to the clique of size $k$. 
+Thus, we need some specification of which vertices belong to the clique, which lends itself to a binary variable choice. 
+Therefore, for each vertex $v$, we add variable $x_v$ to the \textsc{ILP}. We define variable $x_v = 1$ if $v \in C$ and $x_v = 0$ if $v \notin C$. 
+From here, we must define each linear inequality. Since $|C| \geq k$, our first constraint will be $\sum_{v \in V} x_v \geq k$. 
+Now, we must enforce the clique property, that for each $u, v \in C$, edge $(u, v)$ exists. We consider edge $(u, v) \notin E$. 
+Thus, $u \notin C \lor v \notin C$. Therefore, $x_v + x_u \leq 1$. Generalizing to every vertex, we consider each pair of $2$ vertices $u, v$ 
+such that $(u, v) \notin E$ and $u \neq v$. We then add inequality $x_v + x_u \leq 1$ to verify this for all vertices.
+
+Now, we prove that this reduction works by proving that \textsc{Clique} is satisfiable if and only if \textsc{ILP} has a valid set of assignments.
+
+We begin by proving that if \textsc{Clique} is satisfiable, \textsc{ILP} has a valid set of assignments. 
+We assume that \textsc{Clique} is satisfiable. Then, there exists a clique $C \subseteq V$ such that $|C| \geq k$. 
+We construct an assignment for our ILP instance by setting $x_v = 1$ for every $v \in C$, and $x_v = 0$ for every $v \notin C$. 
+Since $|C|\geq k$, our first constraint, $\sum_{v \in V} x_v \geq k$, is satisfied. 
+Furthermore, since $C$ is a clique, every pair of vertices $u, v \in C$ has an edge between them. 
+Therefore, for every pair of vertices such that $(u, v) \notin E$, at least one of the vertices must not belong to $C$. 
+Thus, at least one of $x_u$ or $x_v$ is $0$, satisfying the constraint $x_u + x_v \leq 1$. 
+Therefore, all constraints in our \textsc{ILP} instance are satisfied, meaning that \textsc{ILP} is satisfiable. 
+
+Now, we prove that if \textsc{ILP} has a valid set of assignments, \textsc{Clique} is satisfiable. 
+We assume that our \textsc{ILP} instance has a valid assignment. We construct a clique $C$ by including every vertex $v \in V$ for which $x_v = 1$. 
+Since our first constraint, $\sum_{v \in V} x_v \geq k$, is satisfied, we know that at least $k$ variables are assigned a value of $1$. 
+Therefore, $|C| \geq k$. We consider any two distinct vertices $u, v \in C$. By our construction, $x_u = x_v = 1$. 
+Since our ILP assignment satisfies every constraint of the form $x_u + x_v \leq 1$ for pairs of vertices that do not have an edge between them, 
+it must be the case that $(u,v) \in E$. Therefore, every pair of distinct vertices in $C$ has an edge between them, 
+meaning that $C$ is a clique of size at least $k$. Thus, \textsc{Clique} is satisfiable.
+
+We have now proven that this reduction works. We know \textsc{Clique} to be NP-hard. Therefore, every problem in NP can be reduced to 
+\textsc{Clique} in polynomial time. We provide a reduction of \textsc{Clique} to \textsc{ILP}, 
+meaning \textsc{ILP} is at least as hard as every problem in NP. Thus, \textsc{Integer Linear Programming} is NP-hard.
 
 \bigbreak
 
@@ -290,6 +320,19 @@ a vertex for every edge of $G$.
 \bigbreak
 
 TODO
+
+Now, we prove that this reduction works by proving that \textsc{Vertex Cover} is satisfiable if and only if \textsc{Cycle Cover} is satisfiable.
+
+We begin by proving that if \textsc{Vertex Cover} is satisfiable, \textsc{Cycle Cover} is satisfiable. 
+TODO
+
+Now, we prove that if \textsc{Cycle Cover} is satisfiable, \textsc{Vertex Cover} is satisfiable. 
+TODO
+
+We have now proven that this reduction works. We know \textsc{Vertex Cover} to be NP-hard. Therefore, every problem in NP can be reduced to 
+\textsc{Vertex Cover} in polynomial time. We provide a reduction of \textsc{Vertex Cover} to \textsc{Cycle Cover}, 
+meaning \textsc{Cycle Cover} is at least as hard as every problem in NP. Thus, \textsc{Cycle Cover} is NP-hard.
+
 
 \bigbreak
 
