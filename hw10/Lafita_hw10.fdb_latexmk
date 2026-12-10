@@ -1,8 +1,8 @@
 # Fdb version 4
-["pdflatex"] 1796927451.29592 "/home/jason-lafita/intro_algorithms/hw10/Lafita_hw10.tex" "Lafita_hw10.pdf" "Lafita_hw10" 1796927451.70096 0
+["pdflatex"] 1796941920.2719 "/home/jason-lafita/intro_algorithms/hw10/Lafita_hw10.tex" "Lafita_hw10.pdf" "Lafita_hw10" 1796941921.3227 0
   "/etc/texmf/web2c/texmf.cnf" 1781025547.25108 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/jason-lafita/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk" 1790275413.63353 12644 2cbd1fa7a3472ad9a9949f990f4313cc ""
-  "/home/jason-lafita/intro_algorithms/hw10/Lafita_hw10.tex" 1796927450.25157 13319 78c97583eed209536de0ae7557ab4e4b ""
+  "/home/jason-lafita/intro_algorithms/hw10/Lafita_hw10.tex" 1796941919.9837 16232 0ef20ff2c0faa2f27f802b7cc3c8ecdc ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1095.tfm" 1136768653 1536 02c06700a42be0f5a28664c7273f82e7 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -13,6 +13,8 @@
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm" 1246382020 940 228d6584342e91276bf566bcf9716b83 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm" 1136768653 1328 c834bbb027764024c09d3d2bf908b5f0 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm" 1136768653 1324 c910af8c371558dc20f2d7822f66fe64 ""
+  "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx6.tfm" 1136768653 1344 8a0be4fe4d376203000810ad4dc81558 ""
+  "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx8.tfm" 1136768653 1332 1fde11373e221473104d6cc5993f046e ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmcsc10.tfm" 1136768653 1300 63a6111ee6274895728663cf4b4e7e81 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmex10.tfm" 1136768653 992 662f679a0b3d2d53c1b94050fdaa3f50 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi10.tfm" 1136768653 1528 abec98dbc43e172678c11b3b9031252a ""
@@ -196,9 +198,9 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1789503060.89473 165012 f177baa1c39a3ebd62c3096a43521a0d ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1789503090 6831105 2a71ac4d6e9f71fa7d13dd0979fbab26 ""
-  "Lafita_hw10.aux" 1796927451.65928 509 3fbd4ee60f95a8efdc806d25586632af "pdflatex"
-  "Lafita_hw10.out" 1796927451.65928 421 cfcd2913a8dfa0ed79406c6d4657fa24 "pdflatex"
-  "Lafita_hw10.tex" 1796927450.25157 13319 78c97583eed209536de0ae7557ab4e4b ""
+  "Lafita_hw10.aux" 1796941921.21777 509 d443c736feeeea3897d3f58cede9b89d "pdflatex"
+  "Lafita_hw10.out" 1796941921.21777 421 cfcd2913a8dfa0ed79406c6d4657fa24 "pdflatex"
+  "Lafita_hw10.tex" 1796941919.9837 16232 0ef20ff2c0faa2f27f802b7cc3c8ecdc ""
   (generated)
   "Lafita_hw10.aux"
   "Lafita_hw10.log"

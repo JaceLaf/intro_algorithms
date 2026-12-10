@@ -174,7 +174,33 @@ Thus, \textsc{Lecture Planning} is in NP.
 
 \bigbreak
 
-TODO
+We will construct a \textsc{Lecture Planning} instance that represents a \textsc{3-SAT} instance. 
+We assume that we are given $k$ variables $x_1, x_2, \dots, x_k$. Each of these $k$ variables represents one week $i$ in \textsc{Lecture Planning}. 
+For each week $i$, we create $2$ speakers with availability for that week -- $\{T_i, F_i\}$, representing the possible values of $x_i$. 
+Thus, for week $i$, we must choose from speakers $\{T_i, F_i\}$ to satisfy the problem. This means there are $2k$ speakers and $k$ weeks. 
+We then represent each clause $C$ in the \textsc{3-SAT} instance as each project $j$. We translate each $C$ as follows: for each $x_i \in C$, 
+we add $T_i$ to $j$, and for each $\not x_i \in C$, we add $F_i$ to $j$. Now, we can check that at least $1$ \textbf{True} literal appears in each clause. 
+
+Now, we prove that this reduction works by proving that \textsc{3-SAT} if and only if \textsc{Lecture Planning} has a valid schedule.
+
+We begin by proving that if \textsc{3-SAT} is satisfiable, \textsc{Lecture Planning} has a valid schedule. 
+We assume there exists a satisfying assignment for the original \textsc{3-SAT} formula. 
+We construct a valid lecuture schedule by setting the speaker $s_i$ for week $i$ to $T_i$ if $x_i = \textbf{True}$ and $F_i$ if $x_i = \textbf{False}$. 
+This satisfies the availability requirements because both speakers are available in their corresponding weeks, 
+and each week has exactly $1$ chosen speaker. Since the \textsc{3-SAT} is satisfiable, we know that each $C$ has at least $1$ \textbf{True} literal. 
+Because each $j$ contains the possible needed assignments $T_i$ or $F_i$ for each $x_i$ that would make $C$ true, 
+every project will therefore contain at least $1$ selected speaker, verifying that constraint. Thus, \textsc{Lecture Planning} has a valid schedule. 
+
+Now, we prove that if \textsc{Lecture Planning} has a valid schedule, \textsc{3-SAT} is satisfiable. 
+We assume there is a valid lecture schedule. There is exactly $1$ speaker for each week, and the only speakers available for any week $i$ are $T_i$ or $F_i$. 
+For each week $i$, we set variable $x_i$ to \textbf{True} if $L_i = T_i$ or \textbf{False} if $L_i = F_i$. Since the lecture schedule is valid, 
+every project has at least one selected relevant speaker. By the construction of each $C$, we know that each $C$ contains at least $1$ \textbf{True} literal. 
+Therefore, for the corresponding schedule, we know that each project $j$ will contain at least $1$ relevant speaker that makes $C$ \textbf{True}.
+
+We have now proven that this reduction works. 
+Since we know \textsc{3-SAT} to be NP-hard. Therefore, every problem in NP can be reduced to \textsc{3-SAT} in polynomial time. 
+We provide a reduction of \textsc{3-SAT} to \textsc{Lecture Planning}, meaning \textsc{Lecture Planning} is at least as hard as every problem in NP. 
+Thus, \textsc{Lecture Planning} is NP-hard.
 
 \bigbreak
 
@@ -270,4 +296,3 @@ TODO
 \end{enumerate}
 
 \end{document}
-
