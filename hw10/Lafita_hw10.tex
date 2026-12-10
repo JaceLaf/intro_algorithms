@@ -197,7 +197,20 @@ and is a NO instance otherwise.
 
 \bigbreak
 
-TODO
+To verify correctness of a given solution, the certificate we need is a list $\ell$ of the assignment $a_i$ of the $n$ variables. 
+Using this certificate, we can check correctness by iterating over the $m$ linear inequalities and check correctness by inputting each $a_i$ 
+for each $x_i$. This allows us to verify that each of the linear inequalities holds true, and therefore, our \textbf{YES} instance is verified. 
+
+Now, we must prove this verification is polynomial with respect to the input size. We term $N$ to be the size of the input, so we know that 
+$N = \Omega(n) = \Omega(m)$. In the verification, we iterate over each of the $m$ inequalities. Within each inequality, 
+we must pull the value for each $x_i$ and replace it with each $a_i$. Each inequality requires at most $n$ accesses to $\ell$. 
+Even with no $O(1)$ access to $\ell$ (that is, each element has worst-case $O(n)$ access time), this verification runs in polynomial time. 
+We must also consider the time needed for each arithmetic operation, since arbitrarily large integers can require more than $O(1)$ time for computations. 
+However, since each $a_i = \{0,1\}$, any multiplication either zeroes out the value or replaces it with itself, which is easily accomplished in $O(1)$. 
+Then, any integer addition takes $O(1)$ time. Thus, arithmetic does not impact the overall runtime. 
+Compiling this, there is $O(n)$ time to pull each $a_i$, $O(n)$ accesses to $\ell$ to get each $a_i$, and $O(m)$ time to iterate over the inequalities. 
+Thus, this takes $m \cdot n \cdot O(n) = O(m \cdot n \cdot n) = O(N \cdot N \cdot N) = O(N^3)$. 
+Thus, verification is in polynomial time and \textsc{Integer Linear Programming} is in NP.
 
 \bigbreak
 
