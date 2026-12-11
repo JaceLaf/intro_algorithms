@@ -319,17 +319,37 @@ a vertex for every edge of $G$.
 
 \bigbreak
 
-TODO
+We will construct a \textsc{Cycle Cover} instance that represents a \textsc{Vertex Cover} instance. We assume that we are given a \textsc{Vertex Cover} instance $(G=(V,E),k)$. We want to create a new graph $G'=(V',E')$ such that every vertex cover of $G$ corresponds to a cycle cover of $G'$.
+We begin by creating a vertex $v'$ in $G'$ for every vertex $v \in V$. Then, for every edge $e = (u, v) \in E$, 
+we create $|V| + 1$ new vertices $e_1, e_2, \dots, e_{|V| + 1}$. We connect each of these new vertices to both $u'$ and $v'$. 
+Additionally, we add an edge directly between $u'$ and $v'$. This creates $|V| + 1$ triangles for every original edge $e = (u, v)$, 
+where each triangle consists of vertices ${u', v', e_i}$. We set the cycle cover bound to $k' = \min(k, |V|)$, 
+since a vertex cover can never require more than $|V|$ vertices.
 
 Now, we prove that this reduction works by proving that \textsc{Vertex Cover} is satisfiable if and only if \textsc{Cycle Cover} is satisfiable.
 
 We begin by proving that if \textsc{Vertex Cover} is satisfiable, \textsc{Cycle Cover} is satisfiable. 
-TODO
+We assume there exists a vertex cover $C \subseteq V$ such that $|C| \leq k$. We construct a cycle cover $S$ for $G'$ 
+by including every corresponding vertex $v' \in V'$ for which $v \in C$. Since $C$ is a vertex cover, we know that for every edge $e = (u, v) \in E$, 
+at least one of $u$ or $v$ belongs to $C$. Therefore, at least one of $u'$ or $v'$ belongs to $S$. 
+Since every cycle in $G'$ must contain at least one edge corresponding to an original edge in $G$, and $C$ covers every original edge, 
+every cycle in $G'$ must contain at least one vertex in $S$. Thus, $S$ is a valid cycle cover. Furthermore, $|S| = |C|\leq k$, meaning $|S| \leq k'$. 
+Therefore, \textsc{Cycle Cover} is satisfiable.
 
 Now, we prove that if \textsc{Cycle Cover} is satisfiable, \textsc{Vertex Cover} is satisfiable. 
-TODO
+We assume there exists a cycle cover $S \subseteq V'$ such that $|S| \leq k'$. We construct a vertex cover $C$ for $G$ 
+by including every original vertex $v \in V$ for which its corresponding vertex $v' \in S$. We must prove that $C$ covers every edge in $G$. 
+We consider an arbitrary edge $e = (u, v) \in E$. By our construction, there are $|V| + 1$ triangles corresponding to this edge, 
+each containing vertices ${u' ,v', e_i}$. Since $S$ is a cycle cover, every one of these triangles must contain at least one vertex in $S$. 
+If neither $u'$ nor $v'$ belongs to $S$, then every one of the $|V| + 1$ edge-vertices $e_i$ must belong to $S$ to cover its corresponding triangle. 
+However, this would require $|S| \geq |V| + 1$, contradicting our bound $|S| \leq k' \leq |V|$. Therefore, at least one of $u'$ or $v'$ must belong to $S$. 
+By our construction of $C$, this means at least one of $u$ or $v$ belongs to $C$. Since we considered an arbitrary edge $e$, 
+every edge in $G$ is covered by $C$. Furthermore, since we only include original vertices from $S$, we know that $|C| \leq |S| \leq k' \leq k$. 
+Therefore, $C$ is a valid vertex cover, meaning \textsc{Vertex Cover} is satisfiable.
 
-We have now proven that this reduction works. We know \textsc{Vertex Cover} to be NP-hard. Therefore, every problem in NP can be reduced to 
+We have now proven that this reduction works. We also know that the construction of $G'$ takes polynomial time, 
+since we create $|V|$ original vertices and at most $(|V| + 1)|E|$ additional vertices, along with a polynomial number of edges. 
+We know \textsc{Vertex Cover} to be NP-hard. Therefore, every problem in NP can be reduced to 
 \textsc{Vertex Cover} in polynomial time. We provide a reduction of \textsc{Vertex Cover} to \textsc{Cycle Cover}, 
 meaning \textsc{Cycle Cover} is at least as hard as every problem in NP. Thus, \textsc{Cycle Cover} is NP-hard.
 
